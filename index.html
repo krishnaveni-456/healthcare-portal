@@ -1,0 +1,27 @@
+html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Healthcare Portal</title>
+    <style>
+        body { font-family: Arial; text-align: center; background-color: #f4f4f4; }
+        .container { margin-top: 50px; background: white; padding: 20px; display: inline-block; border-radius: 10px; shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+        button { background: #28a745; color: white; padding: 10px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cloud-Based Medical Assistant</h1>
+        <p>Set your Medicine Reminder:</p>
+        <input type="text" id="med" placeholder="Medicine Name">
+        <input type="time" id="time">
+        <button onclick="alert('Reminder Set Successfully on AWS Cloud!')">Set Reminder</button>
+        <hr>
+        <h3>Healthcare Services (via AWS)</h3>
+        <ul>
+            <li>Secure Data Storage (S3)</li>
+            <li>24/7 Availability (EC2)</li>
+        </ul>
+    </div>
+</body>
+</html>
