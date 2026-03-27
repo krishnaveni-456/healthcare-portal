@@ -7,42 +7,47 @@ html
     <title>Cloud-Based Healthcare Assistant</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; text-align: center; }
-        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0px 10px 20px rgba(0,0,0,0.1); }
-        h1 { color: #007bff; margin-bottom: 10px; }
-        p { color: #666; font-size: 14px; }
-        .section { border-bottom: 1px solid #eee; padding: 20px 0; }
-        input, button { padding: 12px; margin: 8px; border-radius: 8px; border: 1px solid #ddd; width: 80%; }
-        button { background-color: #28a745; color: white; cursor: pointer; border: none; font-weight: bold; width: 85%; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0px 10px 20px rgba(0,0,0,0.1); border-top: 5px solid #007bff; }
+        h1 { color: #007bff; margin-bottom: 5px; }
+        .sub-text { color: #666; font-size: 13px; margin-bottom: 20px; font-style: italic; }
+        .section { border-bottom: 1px solid #eee; padding: 20px 0; text-align: left; }
+        h3 { color: #333; font-size: 18px; margin-bottom: 10px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: bold; }
+        input { padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ddd; width: 94%; }
+        button { background-color: #28a745; color: white; cursor: pointer; border: none; font-weight: bold; width: 100%; padding: 12px; border-radius: 8px; transition: 0.3s; }
         button:hover { background-color: #218838; }
-        .sos-btn { background-color: #dc3545; margin-top: 20px; }
+        .search-btn { background: #007bff; }
+        .search-btn:hover { background: #0056b3; }
+        .sos-btn { background-color: #dc3545; margin-top: 10px; font-size: 16px; }
         .sos-btn:hover { background-color: #c82333; }
-        .search-box { background: #f8f9fa; padding: 15px; border-radius: 10px; }
-        #medResult { color: #0056b3; margin-top: 10px; font-size: 14px; font-weight: bold; }
+        #medResult { color: #0056b3; margin-top: 10px; font-size: 14px; font-weight: bold; background: #e7f3ff; padding: 10px; border-radius: 5px; display: none; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>Healthcare Portal</h1>
-    <p>Cloud-Native Deployment via GitHub (DevOps Demo)</p>
+    <div class="sub-text">Cloud-Native Deployment via GitHub (CI/CD Pipeline)</div>
 
     <div class="section">
         <h3>⏰ Set Medication Reminder</h3>
-        <input type="text" id="medicine" placeholder="Medicine Name (e.g. Dolo 650)">
+        <label>Medicine Name:</label>
+        <input type="text" id="medicine" placeholder="e.g. Dolo 650">
+        <label>Set Time:</label>
         <input type="time" id="time">
         <button onclick="setReminder()">Set Reminder</button>
     </div>
 
-    <div class="section search-box">
+    <div class="section" style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
         <h3>🔍 Medicine Info Search</h3>
-        <input type="text" id="medInput" placeholder="Search: Paracetamol, Aspirin...">
-        <button onclick="checkMed()" style="background: #007bff;">Search Database</button>
-        <p id="medResult"></p>
+        <input type="text" id="medInput" placeholder="Enter Medicine Name...">
+        <button onclick="checkMed()" class="search-btn">Search Cloud Database</button>
+        <div id="medResult"></div>
     </div>
 
-    <div class="section" style="border: none;">
-        <h3 style="color: #dc3545;">🆘 Emergency Alert</h3>
-        <button onclick="sendSOS()" class="sos-btn">SEND SOS TO CLOUD</button>
+    <div class="section" style="border: none; text-align: center;">
+        <h3 style="color: #dc3545;">🆘 Emergency SOS Alert</h3>
+        <button onclick="sendSOS()" class="sos-btn">SEND SOS TO MEDICAL TEAM</button>
     </div>
 </div>
 
@@ -51,26 +56,25 @@ html
         let med = document.getElementById('medicine').value;
         let time = document.getElementById('time').value;
         if(med && time) {
-            alert("Success! Reminder set for " + med + " at " + time + "\nStatus: Scheduled via Cloud Worker");
+            alert("✅ SUCCESS!\nReminder set for: " + med + "\nTime: " + time + "\nStatus: Scheduled on Cloud.");
         } else {
-            alert("Please enter medicine name and time.");
+            alert("⚠️ Please fill details.");
         }
     }
 
     function checkMed() {
         let med = document.getElementById('medInput').value.toLowerCase();
         let result = document.getElementById('medResult');
-        if(med.includes("paracetamol") || med.includes("dolo")) {
-            result.innerHTML = "Result: Used for Fever & Pain relief. (Verified Source)";
-        } else if(med.includes("aspirin")) {
-            result.innerHTML = "Result: Used for Blood thinning & Pain. (Verified Source)";
+        result.style.display = "block";
+        if(med.includes("dolo") || med.includes("paracetamol")) {
+            result.innerHTML = "📝 Result: Fever & Pain relief. <br><b>Source: Cloud DB</b>";
         } else {
-            result.innerHTML = "Fetching from AWS DynamoDB simulation... Try 'Paracetamol'.";
+            result.innerHTML = "🔄 Fetching from AWS DynamoDB simulation... (Try 'Dolo')";
         }
     }
 
     function sendSOS() {
-        alert("🚨 EMERGENCY ALERT SENT!\nGPS Location: Shared\nStatus: Notifying Medical Team via AWS SNS.");
+        alert("🚨 EMERGENCY ALERT TRIGGERED!\nStatus: Notifying via AWS SNS.");
     }
 </script>
 
