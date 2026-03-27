@@ -1,27 +1,78 @@
 html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Cloud Healthcare Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud-Based Healthcare Assistant</title>
     <style>
-        body { font-family: Arial; text-align: center; background-color: #f4f4f4; }
-        .container { margin-top: 50px; background: white; padding: 20px; display: inline-block; border-radius: 10px; shadow: 5px 5px 15px rgba(0,0,0,0.1); }
-        button { background: #28a745; color: white; padding: 10px; border: none; cursor: pointer; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0px 10px 20px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; margin-bottom: 10px; }
+        p { color: #666; font-size: 14px; }
+        .section { border-bottom: 1px solid #eee; padding: 20px 0; }
+        input, button { padding: 12px; margin: 8px; border-radius: 8px; border: 1px solid #ddd; width: 80%; }
+        button { background-color: #28a745; color: white; cursor: pointer; border: none; font-weight: bold; width: 85%; }
+        button:hover { background-color: #218838; }
+        .sos-btn { background-color: #dc3545; margin-top: 20px; }
+        .sos-btn:hover { background-color: #c82333; }
+        .search-box { background: #f8f9fa; padding: 15px; border-radius: 10px; }
+        #medResult { color: #0056b3; margin-top: 10px; font-size: 14px; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Cloud-Based Medical Assistant</h1>
-        <p>Set your Medicine Reminder:</p>
-        <input type="text" id="med" placeholder="Medicine Name">
+
+<div class="container">
+    <h1>Healthcare Portal</h1>
+    <p>Cloud-Native Deployment via GitHub (DevOps Demo)</p>
+
+    <div class="section">
+        <h3>⏰ Set Medication Reminder</h3>
+        <input type="text" id="medicine" placeholder="Medicine Name (e.g. Dolo 650)">
         <input type="time" id="time">
-        <button onclick="alert('Reminder Set Successfully on AWS Cloud!')">Set Reminder</button>
-        <hr>
-        <h3>Healthcare Services (via AWS)</h3>
-        <ul>
-            <li>Secure Data Storage (S3)</li>
-            <li>24/7 Availability (EC2)</li>
-        </ul>
+        <button onclick="setReminder()">Set Reminder</button>
     </div>
+
+    <div class="section search-box">
+        <h3>🔍 Medicine Info Search</h3>
+        <input type="text" id="medInput" placeholder="Search: Paracetamol, Aspirin...">
+        <button onclick="checkMed()" style="background: #007bff;">Search Database</button>
+        <p id="medResult"></p>
+    </div>
+
+    <div class="section" style="border: none;">
+        <h3 style="color: #dc3545;">🆘 Emergency Alert</h3>
+        <button onclick="sendSOS()" class="sos-btn">SEND SOS TO CLOUD</button>
+    </div>
+</div>
+
+<script>
+    function setReminder() {
+        let med = document.getElementById('medicine').value;
+        let time = document.getElementById('time').value;
+        if(med && time) {
+            alert("Success! Reminder set for " + med + " at " + time + "\nStatus: Scheduled via Cloud Worker");
+        } else {
+            alert("Please enter medicine name and time.");
+        }
+    }
+
+    function checkMed() {
+        let med = document.getElementById('medInput').value.toLowerCase();
+        let result = document.getElementById('medResult');
+        if(med.includes("paracetamol") || med.includes("dolo")) {
+            result.innerHTML = "Result: Used for Fever & Pain relief. (Verified Source)";
+        } else if(med.includes("aspirin")) {
+            result.innerHTML = "Result: Used for Blood thinning & Pain. (Verified Source)";
+        } else {
+            result.innerHTML = "Fetching from AWS DynamoDB simulation... Try 'Paracetamol'.";
+        }
+    }
+
+    function sendSOS() {
+        alert("🚨 EMERGENCY ALERT SENT!\nGPS Location: Shared\nStatus: Notifying Medical Team via AWS SNS.");
+    }
+</script>
+
 </body>
 </html>
