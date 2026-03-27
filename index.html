@@ -39,8 +39,8 @@ html
     </div>
 
     <div class="section" style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
-        <h3>🔍 Medicine Info Search</h3>
-        <input type="text" id="medInput" placeholder="Enter Medicine Name...">
+        <h3>🔍 Health & Medicine Search</h3>
+        <input type="text" id="medInput" placeholder="Search: Dolo, Fever, Cold...">
         <button onclick="checkMed()" class="search-btn">Search Cloud Database</button>
         <div id="medResult"></div>
     </div>
@@ -66,10 +66,12 @@ html
         let med = document.getElementById('medInput').value.toLowerCase();
         let result = document.getElementById('medResult');
         result.style.display = "block";
-        if(med.includes("dolo") || med.includes("paracetamol")) {
-            result.innerHTML = "📝 Result: Fever & Pain relief. <br><b>Source: Cloud DB</b>";
+        if(med.includes("dolo") || med.includes("paracetamol") || med.includes("fever")) {
+            result.innerHTML = "📝 Result: Used for Fever & Pain relief. <br><b>Source: Cloud DB</b>";
+        } else if(med.includes("cold") || med.includes("cough")) {
+            result.innerHTML = "📝 Result: Use Cetirizine or Cough Syrup. <br><b>Source: Cloud DB</b>";
         } else {
-            result.innerHTML = "🔄 Fetching from AWS DynamoDB simulation... (Try 'Dolo')";
+            result.innerHTML = "🔄 Fetching from AWS DynamoDB simulation... (Try 'Dolo' or 'Fever')";
         }
     }
 
